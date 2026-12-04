@@ -36,31 +36,29 @@ App.main()
 | DepartureDateValidationTest.java | Pemeriksaan mandiri parsing tanggal/waktu keberangkatan. |
 | pom.xml | Konfigurasi Maven, target Java 17, dependensi SQLite JDBC, dan launcher `id.tiketbus.App`. |
 
-Materi penjelasan per presenter tersedia di [Materi presentasi](materi-presentasi.md).
-
 ## 3. Frontend: tampilan dan interaksi
 
 ### Launcher dan lifecycle JFrame
 
-[`App.main()`](../src/main/java/id/tiketbus/App.java#L12) membuat komponen pada Swing Event Dispatch Thread, memilih Look and Feel sistem, membuat `Database`, lalu menampilkan `TiketBusFrame`. Jika startup gagal, error ditampilkan melalui dialog Swing.
+App.main() membuat komponen pada Swing Event Dispatch Thread, memilih Look and Feel sistem, membuat `Database`, lalu menampilkan `TiketBusFrame`. Jika startup gagal, error ditampilkan melalui dialog Swing.
 
-[`TiketBusFrame`](../src/main/java/id/tiketbus/TiketBusFrame.java#L37) memiliki konstruktor tanpa argumen untuk preview GUI Builder yang tidak membuka database. Konstruktor berparameter menghubungkan database, memasang event, dan memuat data awal.
+TiketBusFrame memiliki konstruktor tanpa argumen untuk preview GUI Builder yang tidak membuka database. Konstruktor berparameter menghubungkan database, memasang event, dan memuat data awal.
 
 ### Komponen dan event
 
-[`initComponents()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L511) membangun tab Member dan Admin. Tab member menyediakan profil, perjalanan tersedia, tindakan pemesanan, dan riwayat; tab admin menyediakan form perjalanan, tombol CRUD, daftar perjalanan, dan rekap pemesanan. Field teks memiliki nilai `setColumns(...)` agar ukuran awalnya memadai.
+initComponents() membangun tab Member dan Admin. Tab member menyediakan profil, perjalanan tersedia, tindakan pemesanan, dan riwayat; tab admin menyediakan form perjalanan, tombol CRUD, daftar perjalanan, dan rekap pemesanan. Field teks memiliki nilai `setColumns(...)` agar ukuran awalnya memadai.
 
-[`initializeTableModels()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L54) menyiapkan kolom tabel. Tabel tidak dapat diedit langsung; pengguna mengubah data melalui form dan tombol.
+initializeTableModels() menyiapkan kolom tabel. Tabel tidak dapat diedit langsung; pengguna mengubah data melalui form dan tombol.
 
-[`connectActions()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L68) menghubungkan tombol dan seleksi tabel dengan handler. Listener tab mencegah tab admin terbuka sebelum autentikasi admin berhasil. Setelah operasi berhasil, metode `refresh...()` mengambil data terbaru dan memperbarui pilihan atau tabel.
+connectActions() menghubungkan tombol dan seleksi tabel dengan handler. Listener tab mencegah tab admin terbuka sebelum autentikasi admin berhasil. Setelah operasi berhasil, metode `refresh...()` mengambil data terbaru dan memperbarui pilihan atau tabel.
 
-Handler menampilkan validasi dan kegagalan operasi melalui [`run()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L482). Metode ini menangkap error SQL dan input yang tidak valid, lalu menampilkannya sebagai dialog.
+Handler menampilkan validasi dan kegagalan operasi melalui run(). Metode ini menangkap error SQL dan input yang tidak valid, lalu menampilkannya sebagai dialog.
 
 ## 4. Backend: koneksi dan penyimpanan
 
-[`Database`](../src/main/java/id/tiketbus/Database.java#L19) menggunakan URL `jdbc:sqlite:bus_ticket.db`, sehingga file database berada di working directory saat aplikasi dijalankan. [`connect()`](../src/main/java/id/tiketbus/Database.java#L52) membuka koneksi JDBC dan mengaktifkan foreign key SQLite.
+Database menggunakan URL `jdbc:sqlite:bus_ticket.db`, sehingga file database berada di working directory saat aplikasi dijalankan. connect() membuka koneksi JDBC dan mengaktifkan foreign key SQLite.
 
-Kelas ini mendefinisikan record `Trip`, `Member`, dan `Booking` sebagai bentuk data yang digunakan frontend. [`initialize()`](../src/main/java/id/tiketbus/Database.java#L60) membuat tabel dan index yang belum tersedia, menyiapkan admin demo bila belum ada admin, serta memasukkan perjalanan awal jika tabel perjalanan kosong.
+Kelas ini mendefinisikan record `Trip`, `Member`, dan `Booking` sebagai bentuk data yang digunakan frontend. initialize() membuat tabel dan index yang belum tersedia, menyiapkan admin demo bila belum ada admin, serta memasukkan perjalanan awal jika tabel perjalanan kosong.
 
 Query yang menerima input menggunakan `PreparedStatement`; resource JDBC dikelola dengan try-with-resources. Kegagalan koneksi atau operasi disampaikan sebagai `SQLException` ke handler UI.
 
@@ -75,19 +73,19 @@ Skema utama dibuat di [`initialize()`](../src/main/java/id/tiketbus/Database.jav
 | `bookings` | Member, perjalanan, kursi, status, snapshot harga, waktu transaksi | Status `AKTIF` atau `DIBATALKAN`; foreign key menghubungkan member dan perjalanan. |
 | `admins` | Username dan hash password | Username unik; password tersimpan sebagai hash, bukan plaintext. |
 
-Index unik parsial pada perjalanan dan kursi berlaku hanya untuk booking aktif, sehingga kursi dari pesanan yang dibatalkan dapat dipakai kembali. Migrasi kolom `price_paid` untuk database lama dijalankan oleh [`migrateBookingPrice()`](../src/main/java/id/tiketbus/Database.java#L123).
+Index unik parsial pada perjalanan dan kursi berlaku hanya untuk booking aktif, sehingga kursi dari pesanan yang dibatalkan dapat dipakai kembali. Migrasi kolom `price_paid` untuk database lama dijalankan oleh migrateBookingPrice().
 
 ### Autentikasi admin
 
-[`ensureDefaultAdmin()`](../src/main/java/id/tiketbus/Database.java#L143) membuat akun demo `admin` / `admin123` hanya ketika belum ada admin. [`hashPassword()`](../src/main/java/id/tiketbus/Database.java#L162) memakai salt acak dan PBKDF2; [`authenticateAdmin()`](../src/main/java/id/tiketbus/Database.java#L203) memverifikasi password saat login.
+ensureDefaultAdmin() membuat akun demo `admin` / `admin123` hanya ketika belum ada admin. hashPassword() memakai salt acak dan PBKDF2; authenticateAdmin() memverifikasi password saat login.
 
 ## 6. Alur member dan pemesanan
 
-1. Member mengisi nama dan nomor telepon. [`registerMember()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L203) meminta backend mencari atau membuat profil melalui [`findOrCreateMember()`](../src/main/java/id/tiketbus/Database.java#L376). Nomor telepon berfungsi sebagai pencarian profil, bukan login berbasis password.
-2. Frontend meminta pilihan kursi melalui [`chooseSeat()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L190), yang menggunakan [`availableSeats()`](../src/main/java/id/tiketbus/Database.java#L263).
-3. [`bookTicket()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L239) memanggil [`book()`](../src/main/java/id/tiketbus/Database.java#L419). Backend memvalidasi kursi, menyimpan snapshot harga dan waktu, lalu melakukan commit transaksi. Jika terjadi error, transaksi di-rollback.
-4. Member dapat mengubah jadwal melalui [`rescheduleTicket()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L256), yang memanggil [`reschedule()`](../src/main/java/id/tiketbus/Database.java#L451). Pemindahan ke perjalanan lain menyesuaikan snapshot harga dengan harga perjalanan tujuan.
-5. Pembatalan melalui [`cancelTicket()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L274) mengubah status menjadi `DIBATALKAN`. Riwayat tidak dihapus, kursi dapat dipesan kembali, dan refund tidak dilakukan.
+1. Member mengisi nama dan nomor telepon. registerMember() meminta backend mencari atau membuat profil melalui findOrCreateMember(). Nomor telepon berfungsi sebagai pencarian profil, bukan login berbasis password.
+2. Frontend meminta pilihan kursi melalui chooseSeat(), yang menggunakan availableSeats().
+3. bookTicket() memanggil book(). Backend memvalidasi kursi, menyimpan snapshot harga dan waktu, lalu melakukan commit transaksi. Jika terjadi error, transaksi di-rollback.
+4. Member dapat mengubah jadwal melalui rescheduleTicket(), yang memanggil reschedule(). Pemindahan ke perjalanan lain menyesuaikan snapshot harga dengan harga perjalanan tujuan.
+5. Pembatalan melalui cancelTicket() mengubah status menjadi `DIBATALKAN`. Riwayat tidak dihapus, kursi dapat dipesan kembali, dan refund tidak dilakukan.
 
 Validasi kursi dijalankan lagi di backend saat menyimpan booking; frontend tidak menjadi satu-satunya penjaga ketersediaan.
 
