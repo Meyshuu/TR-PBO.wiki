@@ -127,5 +127,3 @@ mvn test
 java -cp "target\test-classes;target\classes" id.tiketbus.FormMetadataContractTest .
 java -cp "target\test-classes;target\classes" id.tiketbus.DepartureDateValidationTest
 ```
-
-Untuk membuka desain GUI, buka proyek Maven di Apache NetBeans, lalu buka `TiketBusFrame.java` dari Source Packages dan pilih tab **Design**. Jangan pisahkan file `.java` dan `.form`. Uji simpan-buka ulang pada versi NetBeans yang digunakan; panduan tambahan ada di [README](..main/README.md).
