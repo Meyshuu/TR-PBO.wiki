@@ -64,7 +64,7 @@ Query yang menerima input menggunakan `PreparedStatement`; resource JDBC dikelol
 
 ## 5. Skema dan aturan database
 
-Skema utama dibuat di [`initialize()`](../src/main/java/id/tiketbus/Database.java#L60).
+Skema utama dibuat di initialize().
 
 | Tabel | Data penting | Aturan |
 |---|---|---|
@@ -91,13 +91,13 @@ Validasi kursi dijalankan lagi di backend saat menyimpan booking; frontend tidak
 
 ## 7. Alur admin dan pengelolaan perjalanan
 
-- Login admin dilakukan dari frontend melalui [`loginAdmin()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L97) dan diverifikasi oleh backend. Operasi admin memerlukan status sesi admin yang aktif.
-- Form perjalanan divalidasi oleh [`readTripForm()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L331): input wajib, format `yyyy-MM-dd HH:mm`, tanggal kalender yang valid, harga positif, dan kapasitas.
-- [`createTrip()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L292), [`updateTrip()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L304), dan [`deleteTrip()`](../src/main/java/id/tiketbus/TiketBusFrame.java#L315) meneruskan perubahan ke backend.
-- [`saveTrip()`](../src/main/java/id/tiketbus/Database.java#L318) membuat atau memperbarui perjalanan. Kapasitas tidak boleh lebih kecil dari nomor kursi aktif yang sudah dipesan.
-- [`deleteTrip()`](../src/main/java/id/tiketbus/Database.java#L347) menolak menghapus perjalanan yang memiliki riwayat terkait.
-- [`getBookings()`](../src/main/java/id/tiketbus/Database.java#L532) menerima ID member opsional: ID tertentu menghasilkan riwayat member, sedangkan `null` menghasilkan rekap admin.
-- Akun admin lain dikelola melalui `createAdmin()` dan `deleteAdmin()` pada [`Database.java`](../src/main/java/id/tiketbus/Database.java#L236). Admin tidak dapat menghapus akunnya sendiri.
+- Login admin dilakukan dari frontend melalui loginAdmin() dan diverifikasi oleh backend. Operasi admin memerlukan status sesi admin yang aktif.
+- Form perjalanan divalidasi oleh readTripForm(): input wajib, format `yyyy-MM-dd HH:mm`, tanggal kalender yang valid, harga positif, dan kapasitas.
+- createTrip(), updateTrip(), dan deleteTrip() meneruskan perubahan ke backend.
+- saveTrip() membuat atau memperbarui perjalanan. Kapasitas tidak boleh lebih kecil dari nomor kursi aktif yang sudah dipesan.
+- deleteTrip() menolak menghapus perjalanan yang memiliki riwayat terkait.
+- getBookings() menerima ID member opsional: ID tertentu menghasilkan riwayat member, sedangkan `null` menghasilkan rekap admin.
+- Akun admin lain dikelola melalui `createAdmin()` dan `deleteAdmin()` pada Database.java. Admin tidak dapat menghapus akunnya sendiri.
 
 ## 8. Batasan dan catatan keamanan
 
