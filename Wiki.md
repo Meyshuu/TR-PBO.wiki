@@ -28,13 +28,13 @@ App.main()
 
 | File | Tanggung jawab |
 |---|---|
-| [`App.java`](../src/main/java/id/tiketbus/App.java) | Launcher: memilih Look and Feel, membuat database dan JFrame pada Swing Event Dispatch Thread. |
-| [`TiketBusFrame.java`](../src/main/java/id/tiketbus/TiketBusFrame.java) | Frontend: komponen Swing, event listener, validasi input, handler member/admin, dan pembaruan model tabel. |
-| [`TiketBusFrame.form`](../src/main/java/id/tiketbus/TiketBusFrame.form) | Metadata komponen dan layout NetBeans GUI Builder; harus tetap dipasangkan dengan file `.java`. |
-| [`Database.java`](../src/main/java/id/tiketbus/Database.java) | Backend: skema SQLite, akses data, autentikasi admin, aturan kursi, transaksi booking, dan riwayat. |
-| [`FormMetadataContractTest.java`](../src/test/java/id/tiketbus/FormMetadataContractTest.java) | Pemeriksaan mandiri kontrak komponen antara metadata `.form` dan source Java. |
-| [`DepartureDateValidationTest.java`](../src/test/java/id/tiketbus/DepartureDateValidationTest.java) | Pemeriksaan mandiri parsing tanggal/waktu keberangkatan. |
-| [`pom.xml`](../pom.xml) | Konfigurasi Maven, target Java 17, dependensi SQLite JDBC, dan launcher `id.tiketbus.App`. |
+| App.java | Launcher: memilih Look and Feel, membuat database dan JFrame pada Swing Event Dispatch Thread. |
+| TiketBusFrame.java | Frontend: komponen Swing, event listener, validasi input, handler member/admin, dan pembaruan model tabel. |
+| TiketBusFrame.form | Metadata komponen dan layout NetBeans GUI Builder; harus tetap dipasangkan dengan file `.java`. |
+| Database.java | Backend: skema SQLite, akses data, autentikasi admin, aturan kursi, transaksi booking, dan riwayat. |
+| FormMetadataContractTest.java | Pemeriksaan mandiri kontrak komponen antara metadata `.form` dan source Java. |
+| DepartureDateValidationTest.java | Pemeriksaan mandiri parsing tanggal/waktu keberangkatan. |
+| pom.xml | Konfigurasi Maven, target Java 17, dependensi SQLite JDBC, dan launcher `id.tiketbus.App`. |
 
 Materi penjelasan per presenter tersedia di [Materi presentasi](materi-presentasi.md).
 
